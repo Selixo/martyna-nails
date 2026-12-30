@@ -1,0 +1,162 @@
+/*
+ * Design tokens for Martyna Nails Studio.
+ * Source of truth: the "Martyna Nails" design system artifact (tokens.json).
+ * Change a value there first, then here.
+ *
+ * Tailwind 4 turns every variable in the theme block below into utilities:
+ *   --color-brand   → bg-brand, text-brand, border-brand…
+ *   --text-heading-1 → text-heading-1 (size, line height and weight together)
+ *   --radius-card   → rounded-card
+ *   --color-primary → bg-primary (semantic names used by shadcn/ui, mapped below)
+ *   --shadow-card   → shadow-card
+ *   --ease-spring   → ease-spring
+ */
+
+@theme {
+  /* Only design system colours: Tailwind's default palette is switched off. */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Backgrounds (design system: bg-blush, bg-cream, bg-peach) */
+  --color-blush: #fce8ee;
+  --color-cream: #fff8f4;
+  --color-peach-tint: #fff1ea;
+  --color-surface: #ffffff;
+
+  /* Text and lines */
+  --color-ink: #2a1a22;
+  --color-ink-muted: rgb(42 26 34 / 0.72);
+  --color-ink-line: rgb(42 26 34 / 0.14);
+
+  /* Brand (raspberry) */
+  --color-brand: #c2306b;
+  --color-brand-deep: #9e1f52;
+  --color-brand-bright: #e0548c;
+  --color-brand-soft: #f7b1ca;
+
+  /* Pastels: each light colour is a background, its -deep pair is the text on it */
+  --color-lilac: #dccbfb;
+  --color-lilac-deep: #5f3db0;
+  --color-peach: #fad4c2;
+  --color-peach-deep: #8c3b2c;
+  --color-butter: #f7e3a6;
+  --color-butter-deep: #6b4c06;
+  --color-plum: #3a1f2d;
+
+  /* Salon status ("Otwarte teraz" / "Zamknięte") */
+  --color-open-bg: #e3f5ec;
+  --color-open-fg: #127a50;
+  --color-closed-bg: #f3e9ee;
+  --color-closed-fg: #8a4d63;
+
+  /* Visit status (admin and client panels) */
+  --color-pending-bg: #fff1d6;
+  --color-completed-bg: #efe8fd;
+  --color-danger: #b3261e;
+  --color-danger-deep: #8c1d18;
+
+  /* Fonts: the variables come from next/font in src/app/layout.tsx */
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-geist), "Geist", system-ui, sans-serif;
+
+  /* Type scale. Hero and section titles shrink fluidly down to the phone sizes. */
+  --text-display-hero: clamp(3.375rem, 1.6rem + 7.6vw, 8.5rem); /* 54 → 136 px */
+  --text-display-hero--line-height: 0.9;
+  --text-display-hero--font-weight: 300;
+  --text-heading-1: clamp(2.625rem, 1.95rem + 2.9vw, 4rem); /* 42 → 64 px */
+  --text-heading-1--line-height: 0.98;
+  --text-heading-1--font-weight: 300;
+  --text-heading-2: 2.75rem; /* 44 px */
+  --text-heading-2--line-height: 1;
+  --text-heading-2--font-weight: 400;
+  --text-heading-3: 1.875rem; /* 30 px */
+  --text-heading-3--line-height: 1.1;
+  --text-heading-3--font-weight: 400;
+  --text-price: 1.875rem; /* 30 px; "zł" and "od" in Geist at half size */
+  --text-price--line-height: 1;
+  --text-price--font-weight: 400;
+  --text-eyebrow: 0.75rem; /* 12 px, uppercase */
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--font-weight: 600;
+  --text-eyebrow--letter-spacing: 0.3em;
+  --text-body-lg: 1.0625rem; /* 17 px */
+  --text-body-lg--line-height: 1.6;
+  --text-body: 0.9375rem; /* 15 px */
+  --text-body--line-height: 1.65;
+  --text-label: 0.875rem; /* 14 px, buttons and pills */
+  --text-label--line-height: 1.2;
+  --text-label--font-weight: 600;
+  --text-caption: 0.8125rem; /* 13 px, never below 12 px */
+  --text-caption--line-height: 1.5;
+
+  /*
+   * Spacing: Tailwind's default 4 px step matches the design system, so use the numbers:
+   * space-1 = 1 (4px) · space-2 = 2 (8px) · space-3 = 3 (12px) · space-4 = 4 (16px)
+   * space-5 = 6 (24px) · space-6 = 8 (32px) · space-7 = 10 (40px) · space-8 = 14 (56px)
+   * space-9 = 24 (96px)
+   */
+  --spacing: 0.25rem;
+
+  /* Page width: content never runs wider than 1240 px */
+  --container-page: 77.5rem;
+
+  /* Radii: same names as the design system, so shadcn's rounded-md/lg/xl match it too */
+  --radius: 1.125rem; /* base used by some shadcn components */
+  --radius-sm: 0.75rem; /* 12 px: icon tiles, small fields */
+  --radius-md: 1.125rem; /* 18 px: inputs, menu links, notes */
+  --radius-lg: 1.75rem; /* 28 px: standard cards */
+  --radius-xl: 2.25rem; /* 36 px: price cards, large panels */
+  --radius-card: 1.75rem; /* alias of lg */
+  --radius-panel: 2.25rem; /* alias of xl */
+  --radius-section: 3.5rem; /* 56 px, 32 px on phones */
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-soft: 0 8px 20px rgb(122 33 71 / 0.1);
+  --shadow-card: 0 18px 44px rgb(122 33 71 / 0.1);
+  --shadow-raised: 0 32px 60px rgb(122 33 71 / 0.18);
+  --shadow-brand: 0 14px 30px rgb(194 48 107 / 0.3);
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /*
+   * Semantic colours for shadcn/ui components. They point at the design system
+   * colours above, so every component added with `shadcn add` uses the salon palette.
+   * Never put raw values here: change the design system colour instead.
+   */
+  --color-background: var(--color-blush);
+  --color-foreground: var(--color-ink);
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-ink);
+  --color-popover: var(--color-surface);
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--color-brand);
+  --color-primary-foreground: var(--color-white);
+  --color-secondary: var(--color-cream);
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted: var(--color-cream);
+  --color-muted-foreground: var(--color-ink-muted);
+  --color-accent: var(--color-blush);
+  --color-accent-foreground: var(--color-brand-deep);
+  --color-destructive: var(--color-danger);
+  --color-destructive-foreground: var(--color-white);
+  --color-border: var(--color-ink-line);
+  --color-input: var(--color-ink-line);
+  --color-ring: var(--color-brand);
+  --color-chart-1: var(--color-brand);
+  --color-chart-2: var(--color-lilac-deep);
+  --color-chart-3: var(--color-peach-deep);
+  --color-chart-4: var(--color-butter-deep);
+  --color-chart-5: var(--color-open-fg);
+  --color-sidebar: var(--color-surface);
+  --color-sidebar-foreground: var(--color-ink);
+  --color-sidebar-primary: var(--color-brand);
+  --color-sidebar-primary-foreground: var(--color-white);
+  --color-sidebar-accent: var(--color-blush);
+  --color-sidebar-accent-foreground: var(--color-brand-deep);
+  --color-sidebar-border: var(--color-ink-line);
+  --color-sidebar-ring: var(--color-brand);
+}

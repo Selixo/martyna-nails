@@ -15,6 +15,15 @@ pnpm add -D lefthook @commitlint/cli @commitlint/config-conventional @commitlint
 
 Install scripts for `lefthook`, `supabase`, `workerd` and `esbuild` are already allowed in `pnpm-workspace.yaml` (`allowBuilds`).
 
+### shadcn/ui
+
+```bash
+pnpm add clsx tailwind-merge class-variance-authority lucide-react
+pnpm add -D shadcn
+```
+
+`components.json` is already in the repository and the shadcn colour names are mapped to the design system in `src/styles/tokens.css`. Do not run `shadcn init`; add components directly, e.g. `pnpm dlx shadcn@latest add dialog`. If an added component's open and close animations do nothing, add `tw-animate-css` (`pnpm add -D tw-animate-css` and `@import "tw-animate-css";` in `globals.css`).
+
 ## 3. Cloudflare
 
 ```bash

@@ -37,6 +37,7 @@ src/
   domain/       pure TypeScript: pricing, slots, opening hours; no React, Next.js or Supabase
   lib/          supabase/ (server, browser, admin), env.ts, format.ts
   ui/           design system components (Button, Status, Switch, Field, Modal…); no data access
+    shadcn/     shadcn/ui components added with `pnpm dlx shadcn@latest add`, restyled to the design system
   i18n/pl.ts    all UI copy (Polish)
   styles/       tokens.css, animations.css
 supabase/       migrations/, tests/ (pgTAP), seed.sql
@@ -44,6 +45,8 @@ tests/e2e/      Playwright
 docs/decisions/ architecture decision records (ADR)
 ```
 
+- Styling uses design tokens only (`src/styles/tokens.css`); Tailwind's default palette is switched off. Join classes with `cn()` from `@/lib/utils`; when a new custom size, radius, shadow or easing is added to the tokens, add its name to `utils.ts` too.
+- shadcn/ui: add components with `pnpm dlx shadcn@latest add <name>`, never `shadcn init` (it would overwrite the tokens in `globals.css`). Check `git diff src/app/globals.css` after each add and remove any colour values it writes. shadcn components are for the panels and booking, not the home page (JS budget). Restyle each added component to the design system (pill buttons, spring easing, design system shadows).
 - Shared logic moves down to `domain/`. Biome enforces the boundaries (`noRestrictedImports`).
 - Server-only modules start with `import "server-only"`. The Supabase secret key is used only in `lib/supabase/admin.ts`.
 - Server Components by default; `"use client"` only where there is interaction.
