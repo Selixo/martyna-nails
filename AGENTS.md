@@ -72,7 +72,7 @@ LCP < 1.8 s · TBT < 50 ms · CLS < 0.02 · startup JS ≤ 80 kB gzip (creator �
 - Structured data: the layout renders a schema.org `NailSalon` (`src/features/seo/local-business.ts`). Never add ratings or reviews to it unless they are real and shown on the page.
 - New public pages go into `src/app/sitemap.ts`. Search engines are blocked unless `SITE_INDEXABLE=true` (production only, after launch).
 - Reviews on the site are real, sourced and published with the client's consent. No invented or sample reviews anywhere.
-- Content that waits for Martyna is listed in `docs/content-to-confirm.md`.
+- Content that waits for Martyna is listed in `docs/content-to-confirm.md`. FAQ answers marked `draft: true` make a production build (`SITE_INDEXABLE=true`) fail on purpose; only the CI Lighthouse run sets `ALLOW_DRAFT_CONTENT=true` to get past it.
 
 ## Accessibility
 

@@ -8,7 +8,8 @@ export default function robots(): MetadataRoute.Robots {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
   const drafts = draftContentIds();
-  if (drafts.length > 0) {
+  // ALLOW_DRAFT_CONTENT is set only by the Lighthouse run in CI, never in Cloudflare.
+  if (drafts.length > 0 && process.env.ALLOW_DRAFT_CONTENT !== "true") {
     throw new Error(`Confirm draft content before launch: ${drafts.join(", ")}`);
   }
   return {
