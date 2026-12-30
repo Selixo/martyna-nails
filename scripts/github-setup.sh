@@ -34,7 +34,7 @@ issue() { # title, milestone, labels, body
 M1="1 · Repository foundation"
 milestone "$M1" "Done when an empty page has a preview and CI passes with one test at every level." >/dev/null
 echo "$M1"
-issue "Next.js 16 project + starter pack" "$M1" "feature" "create-next-app (TypeScript, Tailwind, src/, App Router, React Compiler, Cache Components, Biome) merged with the starter pack, pnpm, Node 22."
+issue "Next.js 16 project + starter pack" "$M1" "feature" "create-next-app (TypeScript, Tailwind, src/, App Router, React Compiler, Biome) merged with the starter pack, pnpm, Node 22."
 issue "Biome, Lefthook, commitlint, Knip" "$M1" "feature" "The repository config runs locally and in CI. Hooks install on pnpm install."
 issue "Vitest (unit + browser) and Playwright (desktop, iPhone, Pixel)" "$M1" "feature" "One test per level: format.test.ts, a component test, home.spec.ts with axe."
 issue "CI: ci, db, e2e, lighthouse" "$M1" "feature" "ci.yml is green; the main ruleset requires the ci check."
@@ -79,7 +79,7 @@ issue "Shell: menu, sticky button, mobile menu, NAILS footer, bubbles" "$M5" "fe
 issue "Hero with the nail creator" "$M5" "feature,performance" "Nails and the set card in HTML from the start; interactivity within 25 kB of JS."
 issue "Gallery, About, Experience (morphing digits), Reviews" "$M5" "feature,performance" "JS loaded as each section approaches the viewport."
 issue "Price list, Location, FAQ, CTA" "$M5" "feature" "Prices and opening hours from the database."
-issue "Static pages revalidated on admin changes" "$M5" "feature,performance" "Cache Components + revalidateTag."
+issue "Static pages revalidated on admin changes" "$M5" "feature,performance" "Static generation + revalidatePath/revalidateTag (ADR 0007)."
 issue "Terms, privacy policy, cookies, 404" "$M5" "feature" "Regulamin, Cookies and Blad-404 boards; legal text from a lawyer."
 
 M6="6 · Booking"

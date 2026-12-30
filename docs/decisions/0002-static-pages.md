@@ -1,6 +1,6 @@
 # Static salon pages, revalidated on admin changes
 
-Status: accepted · 2026-12-30
+Status: accepted · 2026-12-30 · Cache Components replaced by classic static generation in 0007
 
 ## Context
 
