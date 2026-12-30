@@ -65,6 +65,15 @@ LCP < 1.8 s · TBT < 50 ms · CLS < 0.02 · startup JS ≤ 80 kB gzip (creator �
 - Sections below the hero: `content-visibility: auto`, JS loaded via `IntersectionObserver` + dynamic import.
 - Images: AVIF/WebP with `srcset`, fixed dimensions, `loading="lazy"`.
 
+## SEO and metadata
+
+- Salon details (name, address, phone, hours, Instagram) live in `src/config/site.ts` and `src/content/`; never hard-code them in components.
+- Every page exports `metadata` (or `generateMetadata`) with a unique `title` and `description` and `alternates.canonical`; the layout provides the title template, Open Graph, Twitter and icons.
+- Structured data: the layout renders a schema.org `NailSalon` (`src/features/seo/local-business.ts`). Never add ratings or reviews to it unless they are real and shown on the page.
+- New public pages go into `src/app/sitemap.ts`. Search engines are blocked unless `SITE_INDEXABLE=true` (production only, after launch).
+- Reviews on the site are real, sourced and published with the client's consent. No invented or sample reviews anywhere.
+- Content that waits for Martyna is listed in `docs/content-to-confirm.md`.
+
 ## Accessibility
 
 WCAG 2.2 AA: keyboard support, visible focus, labels, contrast ≥ 4.5:1, `aria-*` rather than colour alone. Every page passes axe in Playwright.
