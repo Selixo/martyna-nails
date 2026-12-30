@@ -23,7 +23,18 @@ pnpm dlx @opennextjs/cloudflare@latest migrate
 
 This creates `wrangler.jsonc` and `open-next.config.ts`. Name the worker `martyna-nails`. Then in the Cloudflare dashboard: Workers & Pages → Create → Import a repository → `martyna-nails`. Build command `pnpm opennextjs-cloudflare build`, deploy command `pnpm opennextjs-cloudflare deploy`. Branch previews are enabled in the build settings.
 
-Before this step, compare OpenNext with vinext, which Cloudflare now recommends for new Next.js apps.
+We use OpenNext rather than vinext ([ADR 0006](decisions/0006-opennext-over-vinext.md)). Until the admin panel edits content, `open-next.config.ts` needs no bindings:
+
+```ts
+import { defineCloudflareConfig } from "@opennextjs/cloudflare";
+import staticAssetsIncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/static-assets-incremental-cache";
+
+export default defineCloudflareConfig({
+  incrementalCache: staticAssetsIncrementalCache,
+});
+```
+
+Previews for Martyna: the `*.workers.dev` preview URLs must not be indexed, so the preview environment sends `X-Robots-Tag: noindex`.
 
 ## 4. First check
 
