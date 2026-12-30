@@ -4,7 +4,7 @@ A one-time checklist for day one. Delete this file once everything is done.
 
 ## 1. Next.js project (done)
 
-Created with `pnpm create next-app@latest`: TypeScript, Biome, React Compiler, Tailwind CSS, `src/`, App Router, Turbopack, Cache Components, alias `@/*`.
+Created with `pnpm create next-app@latest`: TypeScript, Biome, React Compiler, Tailwind CSS, `src/`, App Router, Turbopack, alias `@/*`. Cache Components were turned off afterwards (ADR 0007).
 
 ## 2. Dependencies
 
@@ -32,7 +32,7 @@ pnpm dlx @opennextjs/cloudflare@latest migrate
 
 This creates `wrangler.jsonc` and `open-next.config.ts`. Name the worker `martyna-nails`. Then in the Cloudflare dashboard: Workers & Pages → Create → Import a repository → `martyna-nails`. Build command `pnpm opennextjs-cloudflare build`, deploy command `pnpm opennextjs-cloudflare deploy`. Branch previews are enabled in the build settings.
 
-We use OpenNext rather than vinext ([ADR 0006](decisions/0006-opennext-over-vinext.md)). Until the admin panel edits content, `open-next.config.ts` needs no bindings:
+We use OpenNext rather than vinext ([ADR 0006](decisions/0006-opennext-over-vinext.md)). Until the admin panel edits content, `open-next.config.ts` needs no bindings (static pages only):
 
 ```ts
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
@@ -43,7 +43,9 @@ export default defineCloudflareConfig({
 });
 ```
 
-Previews for Martyna: the `*.workers.dev` preview URLs must not be indexed, so the preview environment sends `X-Robots-Tag: noindex`.
+Search engines stay out until launch: `src/app/robots.ts` disallows everything unless `SITE_INDEXABLE=true`, which is set only on the production domain after launch.
+
+On Windows the OpenNext build needs symlinks: turn on Settings → System → For developers → Developer Mode. If Windows still fails, build in WSL; Cloudflare and CI build on Linux anyway.
 
 ## 4. First check
 

@@ -1,6 +1,6 @@
 # Keep OpenNext instead of vinext for now
 
-Status: accepted · 2026-12-30
+Status: accepted · 2026-12-30 · the Cache Components reasoning is revised in 0007
 
 ## Context
 

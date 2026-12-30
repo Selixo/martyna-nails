@@ -11,7 +11,7 @@ Project rules for AI coding tools (Claude Code, Cursor, Copilot, Codex and other
 
 ## Stack
 
-Next.js 16 (App Router, Turbopack, React Compiler, Cache Components), React 19, TypeScript `strict`, Tailwind CSS 4, Radix UI, Zod 4 + React Hook Form, TanStack Query (live data only, e.g. free slots), Supabase (`@supabase/ssr`), date-fns + `@date-fns/tz`, Cloudflare Workers via OpenNext. Tests: Vitest (unit + Browser Mode), Playwright + axe, pgTAP. Quality: Biome, Lefthook, commitlint, Knip. Tooling: pnpm, Node.js 22.
+Next.js 16 (App Router, Turbopack, React Compiler; Cache Components off, see ADR 0007), React 19, TypeScript `strict`, Tailwind CSS 4, Radix UI, Zod 4 + React Hook Form, TanStack Query (live data only, e.g. free slots), Supabase (`@supabase/ssr`), date-fns + `@date-fns/tz`, Cloudflare Workers via OpenNext. Tests: Vitest (unit + Browser Mode), Playwright + axe, pgTAP. Quality: Biome, Lefthook, commitlint, Knip. Tooling: pnpm, Node.js 22.
 
 ## Commands
 
@@ -49,6 +49,7 @@ docs/decisions/ architecture decision records (ADR)
 - shadcn/ui: add components with `pnpm dlx shadcn@latest add <name>`, never `shadcn init` (it would overwrite the tokens in `globals.css`). Check `git diff src/app/globals.css` after each add and remove any colour values it writes. shadcn components are for the panels and booking, not the home page (JS budget). Restyle each added component to the design system (pill buttons, spring easing, design system shadows).
 - Shared logic moves down to `domain/`. Biome enforces the boundaries (`noRestrictedImports`).
 - Server-only modules start with `import "server-only"`. The Supabase secret key is used only in `lib/supabase/admin.ts`.
+- Salon pages are static (prerendered); revalidate with `revalidatePath`/`revalidateTag` after admin saves. No `"use cache"` until ADR 0007 is lifted.
 - Server Components by default; `"use client"` only where there is interaction.
 - Mutations go through Server Actions validated with Zod. API routes only for webhooks and the PDF export.
 - Zod schemas live in `schemas.ts` next to their action; feature types in that feature's `types.ts`.
