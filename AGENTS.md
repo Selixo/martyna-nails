@@ -60,6 +60,7 @@ docs/decisions/ architecture decision records (ADR)
 
 LCP < 1.8 s · TBT < 50 ms · CLS < 0.02 · startup JS ≤ 80 kB gzip (creator ≤ 25 kB) · CSS ≤ 25 kB · fonts: 2 WOFF2 files, ≤ 60 kB · HTML ≤ 60 kB, ≤ 1,500 DOM nodes · no images above the fold · no third-party scripts at startup.
 
+- CI Lighthouse runs on the local wrangler preview, which serves files uncompressed on a shared runner, so JS size, TBT and font count are warnings there. The budgets are checked for real on the deployed Cloudflare preview.
 - Animations in CSS (transform, opacity), no animation libraries. `prefers-reduced-motion` turns decorative motion off.
 - Sections below the hero: `content-visibility: auto`, JS loaded via `IntersectionObserver` + dynamic import.
 - Images: AVIF/WebP with `srcset`, fixed dimensions, `loading="lazy"`.
