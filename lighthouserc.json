@@ -1,7 +1,7 @@
 {
   "ci": {
     "collect": {
-      "startServerCommand": "SITE_INDEXABLE=true pnpm preview",
+      "startServerCommand": "SITE_INDEXABLE=true ALLOW_DRAFT_CONTENT=true pnpm preview",
       "startServerReadyPattern": "Ready on",
       "url": ["http://localhost:8787/"],
       "numberOfRuns": 3,
