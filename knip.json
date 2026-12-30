@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreDependencies": ["tailwindcss", "shadcn"],
+  "entry": ["open-next.config.ts"],
   "rules": {
     "dependencies": "warn",
     "devDependencies": "warn"
