@@ -29,8 +29,6 @@ export const site = {
   colors: { background: "#fce8ee", brand: "#c2306b" },
 } as const;
 
-export const telHref = `tel:${site.phone.e164}`;
-
 /** Absolute URL for a path on this site, e.g. absoluteUrl("/cennik"). */
 export function absoluteUrl(path = "/"): string {
   return `${site.url}${path.startsWith("/") ? path : `/${path}`}`;

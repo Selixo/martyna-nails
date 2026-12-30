@@ -1,4 +1,4 @@
-export type ServiceCategoryId = "manicure" | "przedluzanie" | "zele-hybrydy" | "zdobienia";
+type ServiceCategoryId = "manicure" | "przedluzanie" | "zele-hybrydy" | "zdobienia";
 
 export type Service = {
   id: string;
@@ -140,6 +140,3 @@ export const services: readonly Service[] = [
     priceFrom: true,
   },
 ];
-
-export const priceNote =
-  "Podane ceny są cenami wyjściowymi. Ostateczna wycena ustalana jest indywidualnie i zależy od stanu płytki, długości paznokci oraz złożoności wybranego zdobienia.";
