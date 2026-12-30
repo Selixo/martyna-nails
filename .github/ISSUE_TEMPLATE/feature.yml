@@ -1,0 +1,26 @@
+name: Feature
+description: A new feature, screen or change
+labels: ["feature"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What
+      description: What should be built, in one or two sentences.
+    validations:
+      required: true
+  - type: input
+    id: design
+    attributes:
+      label: Design board
+      description: Canvas board name, e.g. "Rezerwacja · Termin step".
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      value: |
+        - [ ]
+        - [ ] Tests
+        - [ ] Mobile and desktop
+    validations:
+      required: true

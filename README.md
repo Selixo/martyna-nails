@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Martyna Nails Studio
 
-## Getting Started
+Website and online booking for Martyna Nails Studio, a nail salon in Klenica, Poland: a 3D-style nail set creator, booking with phone sign-in, a client account and an admin panel.
 
-First, run the development server:
+Next.js 16 · Supabase · Cloudflare Workers · Tailwind CSS 4
+
+The site is in Polish; code and documentation are in English.
+
+## Run locally
+
+You need Node.js 22 (`.nvmrc`), pnpm 12 and Docker Desktop (with WSL 2 on Windows) for the local database.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install          # also installs the Lefthook git hooks
+cp .env.example .env.local
+pnpm db:start         # local Supabase in Docker; prints the URL and keys for .env.local
+pnpm db:reset         # migrations + seed.sql
+pnpm dev              # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environments
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Environment | Where | Database |
+| --- | --- | --- |
+| Local | `pnpm dev` | Supabase in Docker |
+| Preview | Cloudflare URL for every branch | Supabase project "staging" |
+| Production | `main` → Cloudflare Workers | Supabase project "production" (EU) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
 
-## Learn More
+Cloudflare Workers Builds is connected to the repository: every push builds a preview, `main` deploys production. Secrets are set in Cloudflare (Workers → Settings → Variables and Secrets) and in GitHub (Settings → Environments → `production`).
 
-To learn more about Next.js, take a look at the following resources:
+## Documentation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [docs/getting-started.md](docs/getting-started.md): first-time setup, step by step.
+- [AGENTS.md](AGENTS.md): project rules, structure and commands.
+- [docs/decisions/](docs/decisions/): why we chose what we chose.
+- [docs/backups.md](docs/backups.md): nightly database backups and how to restore them.

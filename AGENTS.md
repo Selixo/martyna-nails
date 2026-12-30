@@ -1,0 +1,77 @@
+# AGENTS.md
+
+Project rules for AI coding tools (Claude Code, Cursor, Copilot, Codex and others). Humans read this file too.
+
+## Ground rules
+
+- **Only Kamil commits.** AI tools never run `git commit`, `git push`, `git tag` or open pull requests, and never add themselves as authors: no `Co-Authored-By`, `Generated with…` or similar lines in commits, PRs or files. A tool may suggest a Conventional Commits message, but does not run it. commitlint rejects AI co-author trailers.
+- Never read or print `.env*` files other than `.env.example`. Secrets never go into code, logs or tests.
+- Performance beats effects: mobile Lighthouse ≥ 98 for performance and 100 for the other categories, within the budgets below. A change that breaks them does not merge.
+- **Code, comments, docs, commits and GitHub are in English. The UI is in Polish** (`pl-PL`, `Europe/Warsaw`), and all UI copy lives in `src/i18n/pl.ts`. Routes are Polish (`/rezerwacja`, `/konto`, `/admin`) because they are user-facing.
+
+## Stack
+
+Next.js 16 (App Router, Turbopack, React Compiler, Cache Components), React 19, TypeScript `strict`, Tailwind CSS 4, Radix UI, Zod 4 + React Hook Form, TanStack Query (live data only, e.g. free slots), Supabase (`@supabase/ssr`), date-fns + `@date-fns/tz`, Cloudflare Workers via OpenNext. Tests: Vitest (unit + Browser Mode), Playwright + axe, pgTAP. Quality: Biome, Lefthook, commitlint, Knip. Tooling: pnpm, Node.js 22.
+
+## Commands
+
+| Task | Command |
+| --- | --- |
+| Dev server | `pnpm dev` |
+| Format + lint with fixes | `pnpm format` |
+| Lint as in CI | `pnpm lint` |
+| Types | `pnpm typecheck` |
+| Unit and component tests | `pnpm test` |
+| E2E tests | `pnpm e2e` |
+| Unused code | `pnpm knip` |
+| Local database | `pnpm db:start` / `pnpm db:reset` / `pnpm db:test` |
+| Database types | `pnpm db:types` |
+| Cloudflare-like preview | `pnpm preview` |
+
+## Structure and boundaries
+
+```text
+src/
+  app/          composes pages from features/ only
+  features/     feature modules (creator, booking, gallery, account, admin…); never import each other
+  domain/       pure TypeScript: pricing, slots, opening hours; no React, Next.js or Supabase
+  lib/          supabase/ (server, browser, admin), env.ts, format.ts
+  ui/           design system components (Button, Status, Switch, Field, Modal…); no data access
+  i18n/pl.ts    all UI copy (Polish)
+  styles/       tokens.css, animations.css
+supabase/       migrations/, tests/ (pgTAP), seed.sql
+tests/e2e/      Playwright
+docs/decisions/ architecture decision records (ADR)
+```
+
+- Shared logic moves down to `domain/`. Biome enforces the boundaries (`noRestrictedImports`).
+- Server-only modules start with `import "server-only"`. The Supabase secret key is used only in `lib/supabase/admin.ts`.
+- Server Components by default; `"use client"` only where there is interaction.
+- Mutations go through Server Actions validated with Zod. API routes only for webhooks and the PDF export.
+- Zod schemas live in `schemas.ts` next to their action; feature types in that feature's `types.ts`.
+- The database changes only through migrations (`supabase migration new <name>`), never in the dashboard. Run `pnpm db:types` after each migration.
+- RLS on every table from the first migration, with a pgTAP test for every policy.
+
+## Performance budgets (home page and booking)
+
+LCP < 1.8 s · TBT < 50 ms · CLS < 0.02 · startup JS ≤ 80 kB gzip (creator ≤ 25 kB) · CSS ≤ 25 kB · fonts: 2 WOFF2 files, ≤ 60 kB · HTML ≤ 60 kB, ≤ 1,500 DOM nodes · no images above the fold · no third-party scripts at startup.
+
+- Animations in CSS (transform, opacity), no animation libraries. `prefers-reduced-motion` turns decorative motion off.
+- Sections below the hero: `content-visibility: auto`, JS loaded via `IntersectionObserver` + dynamic import.
+- Images: AVIF/WebP with `srcset`, fixed dimensions, `loading="lazy"`.
+
+## Accessibility
+
+WCAG 2.2 AA: keyboard support, visible focus, labels, contrast ≥ 4.5:1, `aria-*` rather than colour alone. Every page passes axe in Playwright.
+
+## Testing
+
+- Test first for `domain/` and the creator model; `domain/` coverage ≥ 90%.
+- Tests sit next to the code: `*.test.ts` (unit), `*.browser.test.tsx` (components in a real browser).
+- SMS in tests always goes through a mock, never the real gateway. Data in `seed.sql` and tests is always made up.
+
+## Workflow
+
+- Branches `feat/…`, `fix/…`, `chore/…`; small PRs, squash-merged into `main`; PR titles in Conventional Commits format (`feat(booking): slot picker`).
+- `main` is always deployable; unfinished work hides behind a flag.
+- A decision that changes the architecture gets a record in `docs/decisions/`.

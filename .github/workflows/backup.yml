@@ -1,0 +1,46 @@
+name: backup
+
+# Nightly backup of the production database, encrypted with an age public key.
+# The repository is public, so an unencrypted artifact could be downloaded by anyone.
+on:
+  schedule:
+    - cron: "17 2 * * *" # 03:17 in winter, 04:17 in summer (Polish time)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    steps:
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Dump database
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          mkdir backup
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/roles.sql --role-only
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/schema.sql
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/data.sql --data-only --use-copy
+      - name: Encrypt
+        env:
+          AGE_RECIPIENT: ${{ vars.BACKUP_AGE_RECIPIENT }}
+        run: |
+          set -euo pipefail
+          test -n "$AGE_RECIPIENT" || (echo "Missing variable BACKUP_AGE_RECIPIENT" && exit 1)
+          sudo apt-get install -y age >/dev/null
+          name="martyna-nails-$(date -u +%Y-%m-%d)"
+          tar -czf - backup | age -r "$AGE_RECIPIENT" -o "$name.tar.gz.age"
+          rm -rf backup
+          echo "BACKUP_NAME=$name" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.BACKUP_NAME }}
+          path: ${{ env.BACKUP_NAME }}.tar.gz.age
+          retention-days: 30
