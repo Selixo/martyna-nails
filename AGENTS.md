@@ -78,3 +78,4 @@ WCAG 2.2 AA: keyboard support, visible focus, labels, contrast ≥ 4.5:1, `aria-
 - Branches `feat/…`, `fix/…`, `chore/…`; small PRs, squash-merged into `main`; PR titles in Conventional Commits format (`feat(booking): slot picker`).
 - `main` is always deployable; unfinished work hides behind a flag.
 - A decision that changes the architecture gets a record in `docs/decisions/`.
+- Knip reports unused dependencies only as warnings while the stack is being wired up. Once Supabase, forms and the first shadcn components are in use (end of the database stage), remove the `rules` block from `knip.json` so unused dependencies fail CI again.

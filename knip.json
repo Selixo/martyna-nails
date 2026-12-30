@@ -1,16 +1,8 @@
 {
-  "$schema": "https://unpkg.com/knip@5/schema.json",
-  "entry": [
-    "src/app/**/{page,layout,route,loading,error,not-found,template,default}.{ts,tsx}",
-    "src/proxy.ts"
-  ],
-  "project": ["src/**/*.{ts,tsx}"],
-  "ignore": ["src/lib/supabase/database.types.ts"],
-  "ignoreDependencies": ["@commitlint/config-conventional", "lefthook", "wrangler"],
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreDependencies": ["tailwindcss", "shadcn"],
   "rules": {
     "dependencies": "warn",
-    "unlisted": "error",
-    "exports": "warn",
-    "types": "warn"
+    "devDependencies": "warn"
   }
 }
