@@ -13,6 +13,7 @@ export const site = {
   /** Search engines may index the site only when this is true (production, after launch). */
   indexable: process.env.SITE_INDEXABLE === "true",
   locale: "pl_PL",
+  timeZone: "Europe/Warsaw",
   phone: { display: "+48 570 033 312", e164: "+48570033312" },
   address: {
     street: "ul. Kręta 13",

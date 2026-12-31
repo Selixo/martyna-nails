@@ -34,6 +34,7 @@
   --color-brand-deep: #9e1f52;
   --color-brand-bright: #e0548c;
   --color-brand-soft: #f7b1ca;
+  --color-brand-mist: #ffd3e2;
 
   /* Pastels: each light colour is a background, its -deep pair is the text on it */
   --color-lilac: #dccbfb;
@@ -47,6 +48,7 @@
   /* Salon status ("Otwarte teraz" / "Zamknięte") */
   --color-open-bg: #e3f5ec;
   --color-open-fg: #127a50;
+  --color-open-glow: #6fdca6;
   --color-closed-bg: #f3e9ee;
   --color-closed-fg: #8a4d63;
 
@@ -64,6 +66,9 @@
   --text-display-hero: clamp(3.375rem, 1.6rem + 7.6vw, 8.5rem); /* 54 → 136 px */
   --text-display-hero--line-height: 0.9;
   --text-display-hero--font-weight: 300;
+  --text-display-band: clamp(3rem, 2rem + 3.4vw, 4.75rem); /* 48 → 76 px */
+  --text-display-band--line-height: 0.92;
+  --text-display-band--font-weight: 300;
   --text-heading-1: clamp(2.625rem, 1.95rem + 2.9vw, 4rem); /* 42 → 64 px */
   --text-heading-1--line-height: 0.98;
   --text-heading-1--font-weight: 300;
@@ -121,6 +126,37 @@
   /* Motion */
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-marquee: marquee 34s linear infinite;
+  --animate-nail-bob: nail-bob 6s ease-in-out infinite;
+  --animate-twinkle: twinkle 2.6s ease-in-out infinite;
+  --animate-rise: rise 9s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  @keyframes nail-bob {
+    50% {
+      transform: translate3d(0, -10px, 0) rotate(1.5deg);
+    }
+  }
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.25;
+      transform: scale(0.7);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.15) rotate(20deg);
+    }
+  }
+  @keyframes rise {
+    to {
+      transform: translate3d(0, -520px, 0);
+    }
+  }
 
   /*
    * Semantic colours for shadcn/ui components. They point at the design system
