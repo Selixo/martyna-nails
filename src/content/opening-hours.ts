@@ -1,12 +1,6 @@
-export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+import type { DayHours } from "@/domain/opening-hours";
 
-export type OpeningHours = {
-  weekday: Weekday;
-  opensAt: string | null;
-  closesAt: string | null;
-};
-
-export const openingHours: readonly OpeningHours[] = [
+export const openingHours: readonly DayHours[] = [
   { weekday: 1, opensAt: "09:00", closesAt: "18:00" },
   { weekday: 2, opensAt: "09:00", closesAt: "18:00" },
   { weekday: 3, opensAt: "09:00", closesAt: "18:00" },

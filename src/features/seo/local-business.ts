@@ -1,6 +1,7 @@
 import { absoluteUrl, site } from "@/config/site";
-import { type OpeningHours, openingHours, type Weekday } from "@/content/opening-hours";
+import { openingHours } from "@/content/opening-hours";
 import { type Service, serviceCategories, services } from "@/content/services";
+import type { DayHours, Weekday } from "@/domain/opening-hours";
 
 const SCHEMA_DAYS: Record<Weekday, string> = {
   0: "Sunday",
@@ -13,7 +14,7 @@ const SCHEMA_DAYS: Record<Weekday, string> = {
 };
 
 /** Groups days with the same hours into schema.org OpeningHoursSpecification entries. */
-export function openingHoursSpecification(hours: readonly OpeningHours[]) {
+export function openingHoursSpecification(hours: readonly DayHours[]) {
   const groups = new Map<string, { opens: string; closes: string; days: Weekday[] }>();
   for (const h of hours) {
     if (!h.opensAt || !h.closesAt) continue;

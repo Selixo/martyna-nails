@@ -11,6 +11,7 @@ const twMerge = extendTailwindMerge({
     theme: {
       text: [
         "display-hero",
+        "display-band",
         "heading-1",
         "heading-2",
         "heading-3",
