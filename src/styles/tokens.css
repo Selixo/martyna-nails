@@ -60,7 +60,7 @@
   --color-danger-deep: #8c1d18;
 
   /* Fonts: the variables come from next/font in src/app/layout.tsx */
-  --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-display: var(--font-fraunces-latin), var(--font-fraunces-ext), Georgia, serif;
   --font-display--font-feature-settings: "lnum";
   --font-sans: var(--font-geist), "Geist", system-ui, sans-serif;
 

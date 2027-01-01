@@ -140,3 +140,23 @@ test("location shows today's hours and a route to the salon", async ({ page }) =
     /google\.com\/maps\/dir\/\?api=1&destination=/,
   );
 });
+
+test("pricing lists every service and lines up the creator buttons", async ({ page }) => {
+  await page.goto("/");
+  const pricing = page.getByRole("region", { name: /Przejrzyste ceny/ });
+
+  await expect(pricing.getByRole("article")).toHaveCount(4);
+  await expect(pricing.getByText("Manicure z hybrydą")).toBeVisible();
+  await expect(pricing.getByText("wycena indywidualna")).toBeVisible();
+
+  const buttons = pricing.getByRole("link", { name: "Zaprojektuj w kreatorze" });
+  await expect(buttons).toHaveCount(3);
+  await expect(buttons.first()).toHaveAttribute("href", "/?kategoria=manicure#kreator");
+
+  if ((page.viewportSize()?.width ?? 0) >= 1280) {
+    const tops = await buttons.evaluateAll((links) =>
+      links.map((link) => Math.round(link.getBoundingClientRect().top)),
+    );
+    expect(new Set(tops).size).toBe(1);
+  }
+});
