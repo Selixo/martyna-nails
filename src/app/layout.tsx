@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Geist } from "next/font/google";
+import { Fraunces, Geist } from "next/font/google";
 import { site } from "@/config/site";
 import { JsonLd } from "@/features/seo/json-ld";
 import { localBusinessJsonLd } from "@/features/seo/local-business";
@@ -11,11 +11,11 @@ const geist = Geist({
   subsets: ["latin", "latin-ext"],
 });
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin", "latin-ext"],
-  weight: ["300", "400"],
   style: ["normal", "italic"],
+  axes: ["opsz"],
 });
 
 const defaultTitle = `${site.name} · stylizacja paznokci w Klenicy`;
@@ -62,7 +62,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pl" className={`${geist.variable} ${cormorant.variable} h-full`}>
+    <html lang="pl" className={`${geist.variable} ${fraunces.variable} h-full`}>
       <body className="flex min-h-full flex-col">
         {children}
         <JsonLd data={localBusinessJsonLd()} />

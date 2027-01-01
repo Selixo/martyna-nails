@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   type DayHours,
+  groupIncludes,
   groupOpeningHours,
   openingStatus,
   salonClock,
@@ -89,5 +90,22 @@ describe("groupOpeningHours", () => {
       { from: 3, to: 3, opensAt: "09:00", closesAt: "17:00" },
       { from: 4, to: 0, opensAt: null, closesAt: null },
     ]);
+  });
+});
+
+describe("groupIncludes", () => {
+  const weekdays = { from: 1, to: 5, opensAt: "09:00", closesAt: "18:00" } as const;
+  const sunday = { from: 0, to: 0, opensAt: null, closesAt: null } as const;
+
+  it("finds a day inside a run, Monday first", () => {
+    expect(groupIncludes(weekdays, 1)).toBe(true);
+    expect(groupIncludes(weekdays, 5)).toBe(true);
+    expect(groupIncludes(weekdays, 6)).toBe(false);
+    expect(groupIncludes(weekdays, 0)).toBe(false);
+  });
+
+  it("puts Sunday at the end of the week", () => {
+    expect(groupIncludes(sunday, 0)).toBe(true);
+    expect(groupIncludes(sunday, 1)).toBe(false);
   });
 });
