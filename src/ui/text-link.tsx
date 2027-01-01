@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { isExternal, isProtocol } from "@/lib/links";
 import { cn } from "@/lib/utils";
 
 const textLinkVariants = cva(
@@ -36,9 +37,6 @@ export type TextLinkProps = VariantProps<typeof textLinkVariants> & {
   icon?: ReactNode;
   className?: string;
 };
-
-const isExternal = (href: string) => /^https?:\/\//.test(href);
-const isProtocol = (href: string) => /^(tel|mailto|sms):/.test(href);
 
 /**
  * One link for the whole app. Internal paths use next/link; external URLs open in a

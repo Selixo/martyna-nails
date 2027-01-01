@@ -59,12 +59,14 @@ test("footer shows whether the salon is open, in the salon's time zone", async (
   await page.clock.setFixedTime(new Date("2026-12-28T09:00:00Z"));
   await page.goto("/");
   const footer = page.getByRole("contentinfo");
-  await expect(footer.getByText("Otwarte teraz · do 18:00")).toBeVisible();
+  await expect(footer.getByText("Otwarte teraz")).toBeVisible();
+  await expect(footer.getByText("do 18:00")).toBeVisible();
 
   // Saturday 2026-12-26, 16:00 in Warsaw: closed until Monday.
   await page.clock.setFixedTime(new Date("2026-12-26T15:00:00Z"));
   await page.reload();
-  await expect(footer.getByText("Zamknięte · otwieramy w poniedziałek o 9:00")).toBeVisible();
+  await expect(footer.getByText("Zamknięte")).toBeVisible();
+  await expect(footer.getByText("otwieramy w poniedziałek o 9:00")).toBeVisible();
 });
 
 test("home page ends with a way to book or open the creator", async ({ page }) => {
@@ -79,3 +81,47 @@ test("home page ends with a way to book or open the creator", async ({ page }) =
     "/#kreator",
   );
 });
+
+test("FAQ keeps one answer open at a time", async ({ page }) => {
+  await page.goto("/");
+  const faq = page.getByRole("region", { name: /Masz pytania/ });
+  const first = faq.getByRole("button", { name: /Jak umówić wizytę/ });
+  const second = faq.getByRole("button", { name: /Ile trwa wizyta/ });
+
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await expect(faq.getByText(/Najszybciej online/)).toBeVisible();
+
+  await second.click();
+  await expect(second).toHaveAttribute("aria-expanded", "true");
+  await expect(first).toHaveAttribute("aria-expanded", "false");
+
+  await second.click();
+  await expect(second).toHaveAttribute("aria-expanded", "false");
+
+  await expect(faq.getByText(/Najszybciej online/)).toBeAttached();
+  await expect(faq.getByRole("link", { name: "Zadzwoń" })).toHaveAttribute(
+    "href",
+    "tel:+48570033312",
+  );
+  await expect(faq.getByRole("link", { name: /Napisz na Instagramie/ })).toHaveAttribute(
+    "rel",
+    "noopener noreferrer",
+  );
+});
+
+for (const { path, heading } of [
+  { path: "/rezerwacja", heading: /Już niedługo/ },
+  { path: "/polityka-prywatnosci", heading: /Dokument w przygotowaniu/ },
+  { path: "/regulamin", heading: /Dokument w przygotowaniu/ },
+]) {
+  test(`${path} shows a coming soon page that search engines skip`, async ({ page }) => {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expect(page.getByRole("link", { name: "Wróć na stronę główną" })).toHaveAttribute(
+      "href",
+      "/",
+    );
+  });
+}

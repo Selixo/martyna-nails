@@ -23,13 +23,22 @@
   }
 
   /* Shown at once: links animate their text color only, never the ring. Light ring on dark areas. */
-  :focus-visible {
-    outline: 3px solid var(--color-brand);
-    outline-offset: 5px;
+  /* Literal colours on purpose (Firefox kept the old ring with theme variables): keep them in step with brand, brand-soft and white in tokens.css. */
+  :root {
+    --focus-ring: #c2306b;
   }
 
-  [data-tone="dark"] :focus-visible {
-    outline-color: var(--color-brand-soft);
+  [data-tone="dark"] {
+    --focus-ring: #f7b1ca;
+  }
+
+  [data-tone="brand"] {
+    --focus-ring: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 5px;
   }
 
   /* biome-ignore-start lint/complexity/noImportantStyles: reduced motion must override every animation */
