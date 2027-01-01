@@ -19,13 +19,15 @@ const noMinuteOnServer = () => null;
 
 type OpeningStatusProps = {
   tone?: "light" | "dark";
+  stacked?: boolean;
   className?: string;
 };
 
 /** "Otwarte teraz · do 18:00" or "Zamknięte · otwieramy jutro o 9:00", kept up to date. */
-export function OpeningStatus({ tone = "light", className }: OpeningStatusProps) {
+export function OpeningStatus({ tone = "light", stacked = false, className }: OpeningStatusProps) {
   const minute = useSyncExternalStore(subscribe, currentMinute, noMinuteOnServer);
-  if (minute === null) return <span aria-hidden="true" className={cn("block h-6", className)} />;
+  if (minute === null)
+    return <span aria-hidden="true" className={cn("block min-h-5", className)} />;
 
   const status = openingStatus(openingHours, salonClock(new Date(minute * MINUTE), site.timeZone));
   const { title, detail } = statusLabel(status);
@@ -40,15 +42,23 @@ export function OpeningStatus({ tone = "light", className }: OpeningStatusProps)
   return (
     <p
       className={cn(
-        "inline-flex h-6 items-center gap-2 text-sm",
+        "flex items-start gap-2 text-sm leading-5",
         dark ? "font-light text-white/70" : "text-ink-muted",
         className,
       )}
     >
-      <span aria-hidden="true" className={cn("size-2 flex-none rounded-full", dotClass)} />
+      <span
+        aria-hidden="true"
+        className={cn("mx-1 mt-1.5 size-2 flex-none rounded-full", dotClass)}
+      />
       <span>
-        <span className={dark ? "text-white" : "text-ink"}>{title}</span>
-        {detail && ` · ${detail}`}
+        <span className={cn("whitespace-nowrap", dark ? "text-white" : "text-ink")}>{title}</span>
+        {detail &&
+          (stacked ? (
+            <span className="block">{detail}</span>
+          ) : (
+            <span className="whitespace-nowrap"> · {detail}</span>
+          ))}
       </span>
     </p>
   );

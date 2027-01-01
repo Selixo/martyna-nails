@@ -60,6 +60,7 @@
 
   /* Fonts: the variables come from next/font in src/app/layout.tsx */
   --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-display--font-feature-settings: "lnum";
   --font-sans: var(--font-geist), "Geist", system-ui, sans-serif;
 
   /* Type scale. Hero and section titles shrink fluidly down to the phone sizes. */

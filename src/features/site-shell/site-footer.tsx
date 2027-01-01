@@ -19,7 +19,7 @@ const navItems: LinkListItem[] = [...sectionNav, { ...bookingLink, emphasis: "ac
 const contactItems: LinkListItem[] = [
   {
     href: contact.phoneHref,
-    label: site.phone.display,
+    label: <span className="whitespace-nowrap">{site.phone.display}</span>,
     icon: <Phone aria-hidden="true" className="mt-0.5 size-4 flex-none text-brand-soft" />,
   },
   {
@@ -41,8 +41,8 @@ export function SiteFooter() {
       data-tone="dark"
       className="footer-glow relative -mt-14 overflow-hidden rounded-t-[2rem] bg-plum pt-6 text-white sm:rounded-t-section"
     >
-      <Inner className="grid gap-12 py-14 md:grid-cols-[2fr_1fr_1fr]">
-        <div className="flex flex-col gap-6">
+      <Inner className="grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1.3fr]">
+        <div className="flex flex-col gap-6 md:col-span-2 lg:col-span-1">
           <LogoLink tone="dark" />
           <p className="font-display text-heading-2 text-white italic">
             Do zobaczenia
@@ -80,7 +80,7 @@ export function SiteFooter() {
           <address className="not-italic">
             <LinkList items={contactItems} tone="dark" className="font-light text-sm" />
           </address>
-          <OpeningStatus tone="dark" className="mt-5" />
+          <OpeningStatus tone="dark" stacked className="mt-5" />
         </div>
       </Inner>
 
