@@ -1,6 +1,7 @@
 import { site } from "@/config/site";
 import { FAQ_HEADING_ID, Faq } from "@/features/faq/faq";
 import { CtaBand } from "@/features/home/cta-band";
+import { LOCATION_HEADING_ID, Location } from "@/features/location/location";
 import { Section } from "@/ui/section";
 
 export default function Home() {
@@ -14,6 +15,9 @@ export default function Home() {
           </h1>
         </div>
       </div>
+      <Section id="lokalizacja" labelledBy={LOCATION_HEADING_ID} tone="lilac">
+        <Location />
+      </Section>
       <Section
         id="faq"
         labelledBy={FAQ_HEADING_ID}

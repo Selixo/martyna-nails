@@ -19,6 +19,7 @@
     "test:watch": "vitest",
     "e2e": "playwright test",
     "knip": "knip",
+    "map:generate": "node scripts/generate-map.mjs",
     "lhci": "lhci",
     "db:start": "supabase start",
     "db:reset": "supabase db reset",

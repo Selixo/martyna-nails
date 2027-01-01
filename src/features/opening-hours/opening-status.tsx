@@ -1,38 +1,58 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-import { site } from "@/config/site";
 import { openingHours } from "@/content/opening-hours";
-import { openingStatus, salonClock } from "@/domain/opening-hours";
+import { openingStatus } from "@/domain/opening-hours";
 import { cn } from "@/lib/utils";
 import { statusLabel } from "./model/labels";
-
-const MINUTE = 60_000;
-
-function subscribe(onTick: () => void) {
-  const id = setInterval(onTick, MINUTE / 2);
-  return () => clearInterval(id);
-}
-const currentMinute = () => Math.floor(Date.now() / MINUTE);
-/** The page is prerendered, so the server cannot know the time of the visit. */
-const noMinuteOnServer = () => null;
+import { useSalonClock } from "./use-salon-clock";
 
 type OpeningStatusProps = {
   tone?: "light" | "dark";
   stacked?: boolean;
+  pill?: boolean;
   className?: string;
 };
 
-/** "Otwarte teraz · do 18:00" or "Zamknięte · otwieramy jutro o 9:00", kept up to date. */
-export function OpeningStatus({ tone = "light", stacked = false, className }: OpeningStatusProps) {
-  const minute = useSyncExternalStore(subscribe, currentMinute, noMinuteOnServer);
-  if (minute === null)
-    return <span aria-hidden="true" className={cn("block min-h-5", className)} />;
+export function OpeningStatus({
+  tone = "light",
+  stacked = false,
+  pill = false,
+  className,
+}: OpeningStatusProps) {
+  const clock = useSalonClock();
+  if (clock === null)
+    return (
+      <span aria-hidden="true" className={cn("block", pill ? "min-h-8" : "min-h-5", className)} />
+    );
 
-  const status = openingStatus(openingHours, salonClock(new Date(minute * MINUTE), site.timeZone));
+  const status = openingStatus(openingHours, clock);
   const { title, detail } = statusLabel(status);
-  const dark = tone === "dark";
 
+  if (pill) {
+    return (
+      <p
+        className={cn(
+          "inline-flex min-h-8 items-center gap-2 self-start rounded-pill px-3.5 py-1.5 font-semibold text-[0.8125rem]",
+          status.open ? "bg-open-bg text-open-fg" : "bg-closed-bg text-closed-fg",
+          className,
+        )}
+      >
+        <span
+          aria-hidden="true"
+          className={cn(
+            "size-1.75 flex-none rounded-full",
+            status.open ? "bg-open-fg motion-safe:animate-pulse" : "bg-closed-fg",
+          )}
+        />
+        <span>
+          {title}
+          {detail && <span className="font-normal"> · {detail}</span>}
+        </span>
+      </p>
+    );
+  }
+
+  const dark = tone === "dark";
   const dotClass = status.open
     ? cn(dark ? "bg-open-glow" : "bg-open-fg", "motion-safe:animate-pulse")
     : dark

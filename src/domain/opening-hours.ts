@@ -94,3 +94,8 @@ export function groupOpeningHours(hours: readonly DayHours[]): HoursGroup[] {
   }
   return groups;
 }
+
+export function groupIncludes(group: HoursGroup, weekday: Weekday): boolean {
+  const at = WEEK_ORDER.indexOf(weekday);
+  return at >= WEEK_ORDER.indexOf(group.from) && at <= WEEK_ORDER.indexOf(group.to);
+}

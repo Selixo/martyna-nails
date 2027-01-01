@@ -5,6 +5,7 @@ const tones = {
   cream: "bg-cream",
   blush: "bg-blush",
   peach: "bg-peach-tint",
+  lilac: "bg-lilac-tint",
 } as const;
 
 type SectionProps = {
@@ -27,7 +28,7 @@ export function Section({ id, labelledBy, tone, children, className }: SectionPr
     >
       <div
         className={cn(
-          "relative mx-auto max-w-295 px-4.5 pt-14 pb-26 sm:px-8 sm:pt-16 sm:pb-30 xl:px-10",
+          "relative mx-auto max-w-295 px-4.5 pt-14 pb-22 sm:px-8 sm:pt-16 sm:pb-30 xl:px-10",
           className,
         )}
       >

@@ -125,3 +125,18 @@ for (const { path, heading } of [
     );
   });
 }
+
+test("location shows today's hours and a route to the salon", async ({ page }) => {
+  // Saturday 2027-01-02, 10:00 in Warsaw.
+  await page.clock.setFixedTime(new Date("2027-01-02T09:00:00Z"));
+  await page.goto("/");
+  const location = page.getByRole("region", { name: /Odwiedź nas/ });
+
+  await expect(location.getByRole("img", { name: /Mapa: Martyna Nails Studio/ })).toBeVisible();
+  await expect(location.getByText("Otwarte teraz")).toBeVisible();
+  await expect(location.locator("li[data-today]")).toHaveText(/Sobota.*9:00–15:00/);
+  await expect(location.getByRole("link", { name: "Nawiguj" })).toHaveAttribute(
+    "href",
+    /google\.com\/maps\/dir\/\?api=1&destination=/,
+  );
+});
